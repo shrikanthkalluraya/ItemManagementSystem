@@ -1,9 +1,6 @@
 package org.example;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.Map;
+import java.util.*;
 
 public class Inventory<T extends Item> {
     private Map<String, T> items = new HashMap<>();
@@ -36,5 +33,32 @@ public class Inventory<T extends Item> {
 
     public LinkedList<Item> getRecentlyViewedItems() {
         return recentlyViewedItems;
+    }
+
+    // Milestone 5
+
+    public List<T> filterByPriceRange(double minPrice, double maxPrice) {
+        List<T> result = new ArrayList<>();
+
+        for (T item : items.values()) {
+            if (item.getPrice() >= minPrice &&
+                    item.getPrice() <= maxPrice) {
+                result.add(item);
+            }
+        }
+
+        return result;
+    }
+
+    public List<T> filterByAvailability() {
+        List<T> result = new ArrayList<>();
+
+        for (T item : items.values()) {
+            if (item.getQuantity() > 0) {
+                result.add(item);
+            }
+        }
+
+        return result;
     }
 }
